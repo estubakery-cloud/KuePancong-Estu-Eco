@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Booth — Kue Pancong Estu Eco</title>
+    <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="stylesheet" href="./css/main.css">
+    <style>
+        .booth-header {
+            background: rgba(18, 24, 36, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.8rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .booth-container {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 1.25rem;
+            flex: 1;
+        }
+
+        .booth-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .cat-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cat-pill.active {
+            background: var(--brand-primary);
+            color: #0b0f17;
+            border-color: var(--brand-primary);
+            font-weight: 700;
+        }
+
+        .menu-pos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .menu-pos-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            transition: all 0.18s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .menu-pos-card:hover {
+            border-color: var(--brand-primary);
+            background: var(--bg-card-hover);
+        }
+
+        .menu-pos-card.has-qty {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 1px var(--brand-primary), 0 4px 16px rgba(244, 162, 97, 0.15);
+        }
+
+        .menu-pos-name {
+            font-weight: 600;
+            font-size: 0.96rem;
+            color: var(--text-primary);
+        }
+
+        .menu-pos-cat {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .menu-pos-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-pos-price {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--brand-primary);
+            font-size: 0.95rem;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: var(--brand-primary);
+            color: #0b0f17;
+        }
+
+        .qty-val {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .cart-panel {
+            position: sticky;
+            top: 84px;
+        }
+
+        .cart-items-list {
+            max-height: 260px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+        }
+
+        .pay-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 0.85rem;
+        }
+
+        .pay-btn {
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pay-btn.active {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .quick-cash-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .quick-cash-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .quick-cash-btn:hover {
+            border-color: var(--brand-primary);
+            color: var(--text-primary);
+        }
+
+        .cart-total-box {
+            background: rgba(244, 162, 97, 0.1);
+            border: 1px solid rgba(244, 162, 97, 0.35);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .booth-tab-panel {
+            display: none;
+        }
+
+        .booth-tab-panel.active {
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .booth-grid {
+                grid-template-columns: 1fr;
+            }
+            .cart-panel {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="booth-header">
+        <div class="brand-wrapper">
+            <img src="./favicon.png" alt="Logo" class="brand-logo">
+            <div class="brand-title">
+                <h1 id="booth-brand-name">Kasir Booth — Kue Pancong</h1>
+                <p>Input Orderan Harian Penjaga Booth</p>
+            </div>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-booth-tab="panel-kasir">🛒 Kasir Orderan</button>
+            <button class="tab-btn" data-booth-tab="panel-riwayat">📋 Riwayat Hari Ini (<span id="today-order-badge">0</span>)</button>
+        </nav>
+
+        <div class="header-actions" style="display:flex; align-items:center; gap:10px;">
+            <input type="text" id="cashier-name-input" placeholder="Nama Penjaga" style="width:140px; padding:6px 10px; font-size:0.85rem;">
+            <a href="./index.html" class="btn" style="font-size:0.82rem; padding:6px 12px; text-decoration:none; border:1px solid var(--border-color); color:var(--text-secondary);">⚙️ Admin</a>
+        </div>
+    </header>
+
+    <main class="booth-container">
+        <!-- PANEL 1: KASIR ORDERAN -->
+        <section id="panel-kasir" class="booth-tab-panel active">
+            <div class="booth-grid">
+                <!-- Menu Selection -->
+                <div>
+                    <div id="booth-category-pills" class="category-pills"></div>
+                    <div id="booth-menu-grid" class="menu-pos-grid">
+                        <!-- Rendered by booth.js -->
+                    </div>
+                </div>
+
+                <!-- Cart / Order Form -->
+                <div class="card cart-panel">
+                    <div class="card-header" style="margin-bottom: 0.75rem;">
+                        <div>
+                            <div class="card-title">🧾 Detail Pesanan</div>
+                            <div class="card-subtitle" id="cart-item-count">Belum ada menu dipilih</div>
+                        </div>
+                        <button id="btn-clear-cart" class="btn" style="font-size:0.78rem; padding:4px 10px; border:1px solid var(--border-color); color:var(--text-secondary);">Reset</button>
+                    </div>
+
+                    <div id="cart-items-list" class="cart-items-list">
+                        <div style="color:var(--text-muted); font-size:0.85rem; text-align:center; padding:1.5rem 0;">
+                            Tap menu di sebelah kiri untuk menambahkan pesanan.
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:0.7rem;">
+                        <label class="form-label">Nama Pembeli / No. Antrean (Opsional)</label>
+                        <input type="text" id="order-customer-name" placeholder="Contoh: Mas Budi / Antrean 1">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:0.7rem;">
+                        <label class="form-label">Catatan Pesanan (Opsional)</label>
+                        <input type="text" id="order-notes" placeholder="Contoh: Setengah matang, keju banyak">
+                    </div>
+
+                    <label class="form-label">Metode Pembayaran</label>
+                    <div class="pay-methods">
+                        <button type="button" class="pay-btn active" data-pay="Tunai">💵 Tunai (Cash)</button>
+                        <button type="button" class="pay-btn" data-pay="QRIS">📱 QRIS</button>
+                    </div>
+
+                    <div id="cash-payment-box" class="form-group" style="margin-bottom:0.7rem;">
+                        <label class="form-label">Uang Diterima (Rp)</label>
+                        <input type="number" id="order-cash-paid" placeholder="Nominal uang tunai" min="0" step="500">
+                        <div class="quick-cash-row">
+                            <button type="button" class="quick-cash-btn" data-quick-cash="exact">Uang Pas</button>
+                            <button type="button" class="quick-cash-btn" data-quick-cash="20000">20.000</button>
+                            <button type="button" class="quick-cash-btn" data-quick-cash="50000">50.000</button>
+                            <button type="button" class="quick-cash-btn" data-quick-cash="100000">100.000</button>
+                        </div>
+                        <div id="order-change-display" style="margin-top:6px; font-size:0.86rem; color:var(--success); font-family:var(--font-mono);">
+                            Kembalian: Rp 0
+                        </div>
+                    </div>
+
+                    <div class="cart-total-box">
+                        <span style="font-weight:600;">Total Tagihan</span>
+                        <span id="cart-total-amount" class="currency" style="font-size:1.3rem; font-weight:800; color:var(--brand-primary);">Rp 0</span>
+                    </div>
+
+                    <button id="btn-submit-order" class="btn btn-primary" style="width:100%; padding:12px; font-size:1rem; font-weight:700;">
+                        💾 Simpan Orderan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 2: RIWAYAT HARI INI -->
+        <section id="panel-riwayat" class="booth-tab-panel">
+            <div class="grid-cols-4" style="margin-bottom:1.25rem;">
+                <div class="card stat-card">
+                    <div class="stat-label">Orderan Hari Ini</div>
+                    <div id="booth-sum-count" class="stat-value">0</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Total Porsi</div>
+                    <div id="booth-sum-qty" class="stat-value">0 porsi</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Tunai vs QRIS</div>
+                    <div id="booth-sum-split" class="stat-value" style="font-size:1rem;">Rp 0 / Rp 0</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Total Omset Hari Ini</div>
+                    <div id="booth-sum-total" class="stat-value highlight-amber">Rp 0</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">📋 Daftar Orderan Masuk Hari Ini</div>
+                        <div class="card-subtitle" id="booth-today-date-label">-</div>
+                    </div>
+                    <button id="btn-refresh-booth-orders" class="btn" style="border:1px solid var(--border-color); color:var(--text-primary);">🔄 Refresh</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No / Jam</th>
+                                <th>Pembeli & Catatan</th>
+                                <th>Menu Dipesan</th>
+                                <th>Bayar</th>
+                                <th>Total</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booth-orders-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-container"></div>
+    <script type="module" src="./features/booth/booth.js"></script>
+</body>
+</html>
+

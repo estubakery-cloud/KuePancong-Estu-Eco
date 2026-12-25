@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kue Pancong Estu Eco admin</title>
+    <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="brand-wrapper">
+            <img src="./favicon.png" alt="Logo" class="brand-logo">
+            <div class="brand-title">
+                <h1>Kue Pancong Estu Eco admin</h1>
+                <p>Sistem Kontrol Modal Bergulir Mingguan & Manajemen Penjualan</p>
+            </div>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-target="view-dashboard">📊 Modal & Dashboard</button>
+            <button class="tab-btn" data-target="view-orders">🧾 Orderan Booth</button>
+            <button class="tab-btn" data-target="view-sales">📝 Input Penjualan</button>
+            <button class="tab-btn" data-target="view-menu">🥞 Menu & Harga</button>
+            <button class="tab-btn" data-target="view-capital">💰 Rincian Modal & Biaya</button>
+            <button class="tab-btn" data-target="view-simulation">🧮 Simulator & BEP</button>
+        </nav>
+
+        <div class="header-actions" style="display:flex; align-items:center; gap:10px;">
+            <a href="./booth.html" target="_blank" class="btn" style="font-size:0.82rem; padding:6px 12px; text-decoration:none; border:1px solid var(--brand-primary); color:var(--brand-primary);">📱 Kasir Booth</a>
+            <div class="heartbeat-badge">
+                <span class="pulse-dot"></span>
+                <span>SYSTEM LIVE</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-content">
+
+        <!-- TAB 1: DASHBOARD & MODAL BERGULIR -->
+        <section id="view-dashboard" class="tab-panel active">
+            <!-- Weekly Rolling Capital Pocket Distribution Banner -->
+            <div class="pockets-container">
+                <div class="pockets-header">
+                    <div>
+                        <h2 id="dash-week-title">Minggu Aktif #1</h2>
+                        <span id="dash-week-period" class="card-subtitle">16 Nov 2026 s/d 22 Nov 2026</span>
+                    </div>
+                    <button id="btn-close-week" class="btn btn-primary">
+                        🔄 Tutup Buku Mingguan & Putar Modal Baru
+                    </button>
+                </div>
+
+                <div class="pockets-grid">
+                    <div class="pocket-card pocket-roll">
+                        <div class="pocket-name">
+                            <span>🛒 Pos 1: Modal Belanja Minggu Depan</span>
+                            <span class="badge badge-hero">50% Omset</span>
+                        </div>
+                        <div id="pocket-roll-amt" class="pocket-amount">Rp 0</div>
+                        <div class="pocket-note">Diputar kembali untuk beli bahan baku & topping Senin depan</div>
+                    </div>
+
+                    <div class="pocket-card pocket-fixed">
+                        <div class="pocket-name">
+                            <span>🏢 Pos 2: Tabungan Sewa & Gas Bulanan</span>
+                            <span class="badge badge-classic">10% Omset</span>
+                        </div>
+                        <div id="pocket-fixed-amt" class="pocket-amount">Rp 0</div>
+                        <div class="pocket-note">Dicadangkan agar saat sewa bulanan jatuh tempo uang sudah ada</div>
+                    </div>
+
+                    <div class="pocket-card pocket-profit">
+                        <div class="pocket-name">
+                            <span>💰 Pos 3: Laba Bersih Siap Tarik</span>
+                            <span class="badge badge-margin">40% Omset</span>
+                        </div>
+                        <div id="pocket-profit-amt" class="pocket-amount" style="color:var(--success)">Rp 0</div>
+                        <div class="pocket-note">Keuntungan murni pemilik / gaji mingguan Anda</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Metric Summary Cards -->
+            <div class="grid-cols-4">
+                <div class="card stat-card">
+                    <div class="stat-label">Total Omset Minggu Ini</div>
+                    <div id="dash-total-revenue" class="stat-value highlight-amber">Rp 0</div>
+                    <div class="stat-desc">
+                        Tunai: <span id="dash-cash-rev" class="currency">Rp 0</span> | QRIS: <span id="dash-qris-rev" class="currency">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="stat-label">Total Porsi Terjual</div>
+                    <div id="dash-portions-sold" class="stat-value">0 porsi</div>
+                    <div class="stat-desc">Akumulasi penjualan pancong & minuman</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="stat-label">Pengeluaran Bahan / Harian</div>
+                    <div id="dash-daily-expenses" class="stat-value" style="color:var(--danger)">Rp 0</div>
+                    <div class="stat-desc">Belanja operasional harian booth</div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="stat-label">Sisa Kas Bersih Minggu Ini</div>
+                    <div id="dash-net-cash" class="stat-value highlight-green">Rp 0</div>
+                    <div class="stat-desc">Kas bersih riil di kasir & rekening</div>
+                </div>
+            </div>
+
+            <!-- Daily Breakdown Table -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">📅 Rekap Penjualan Harian Minggu Ini</div>
+                        <div class="card-subtitle">Performa per hari (Senin s/d Minggu)</div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Hari / Tanggal</th>
+                                <th>Volume Penjualan</th>
+                                <th>Omset Tunai (Cash)</th>
+                                <th>Omset QRIS / Bank</th>
+                                <th>Total Omset</th>
+                                <th>Catatan Lapangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-daily-table-body">
+                            <!-- Injected by DashboardView -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Weekly History Archive -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">📜 Riwayat Arsip Penutupan Buku Mingguan</div>
+                        <div class="card-subtitle">Evaluasi perkembangan modal bergulir dari minggu ke minggu</div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Periode Minggu</th>
+                                <th>Total Porsi</th>
+                                <th>Total Omset</th>
+                                <th>Modal Diputar</th>
+                                <th>Cadangan Sewa</th>
+                                <th>Laba Bersih Ditarik</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-history-table-body">
+                            <!-- Injected by DashboardView -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: INPUT PENJUALAN HARIAN -->
+        <section id="view-sales" class="tab-panel">
+            <div class="grid-cols-2">
+                <!-- Form Input Harian -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📝 Catat Penjualan Hari Ini</div>
+                        <div class="card-subtitle">Input cepat setiap selesai closing malam</div>
+                    </div>
+                    <form id="daily-sales-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="form-group">
+                                <label class="form-label">Tanggal</label>
+                                <input type="date" id="sale-input-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Hari</label>
+                                <select id="sale-input-day" required>
+                                    <option value="Senin">Senin</option>
+                                    <option value="Selasa">Selasa</option>
+                                    <option value="Rabu">Rabu</option>
+                                    <option value="Kamis">Kamis</option>
+                                    <option value="Jumat">Jumat</option>
+                                    <option value="Sabtu">Sabtu</option>
+                                    <option value="Minggu">Minggu</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Total Porsi Terjual (Pancong + Minuman)</label>
+                            <input type="number" id="sale-input-portions" min="0" placeholder="Contoh: 45" required>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="form-group">
+                                <label class="form-label">Penerimaan Tunai / Cash (Rp)</label>
+                                <input type="number" id="sale-input-cash" min="0" placeholder="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Penerimaan QRIS / Transfer (Rp)</label>
+                                <input type="number" id="sale-input-qris" min="0" placeholder="0" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Pengeluaran Belanja Tambahan / Operasional Hari Ini (Rp)</label>
+                            <input type="number" id="sale-input-expense" min="0" placeholder="Misal: beli es batu, gas, dll.">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Catatan Operasional / Cuaca / Feedback Pembeli</label>
+                            <textarea id="sale-input-notes" rows="2" placeholder="Contoh: Hujan jam 20.00, rasa keju susu habis duluan."></textarea>
+                        </div>
+
+                        <div id="sale-calc-total" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--brand-primary); margin-bottom: 1rem;">
+                            Total Omset: Rp 0 | Kas Bersih: Rp 0
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            💾 Simpan Laporan Penjualan Hari Ini
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Recent Sales Logs List -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📋 Riwayat Log Penjualan Minggu Ini</div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Porsi</th>
+                                    <th>Tunai</th>
+                                    <th>QRIS</th>
+                                    <th>Total</th>
+                                    <th>Beban</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-history-tbody">
+                                <!-- Injected by SalesView -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: KELOLA MENU & HARGA -->
+        <section id="view-menu" class="tab-panel">
+            <!-- Summary Header Cards -->
+            <div class="grid-cols-4">
+                <div class="card stat-card">
+                    <div class="stat-label">Total Varian Menu</div>
+                    <div id="menu-total-count" class="stat-value highlight-amber">0 Menu</div>
+                    <div class="stat-desc">Hero, Classic & Signature</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Rata-rata Harga Jual</div>
+                    <div id="menu-avg-price" class="stat-value">Rp 0</div>
+                    <div class="stat-desc">Adjustable sesuai riset pasar</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Rata-rata HPP per Porsi</div>
+                    <div id="menu-avg-hpp" class="stat-value highlight-blue">Rp 0</div>
+                    <div class="stat-desc">Termasuk adonan, topping & box</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Rata-rata Margin Kotor</div>
+                    <div id="menu-avg-margin" class="stat-value highlight-green">0%</div>
+                    <div class="stat-desc">Margin keuntungan kotor</div>
+                </div>
+            </div>
+
+            <!-- Menu Table -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">🥞 Daftar Menu, Harga Jual & HPP</div>
+                        <div class="card-subtitle">Sesuaikan harga dan bahan baku sesuai hasil riset kompetitor lokal</div>
+                    </div>
+                    <button id="btn-add-menu" class="btn btn-primary btn-sm">
+                        ➕ Tambah Menu Baru
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Menu Varian</th>
+                                <th>Kategori</th>
+                                <th>Harga Jual (Rp)</th>
+                                <th>Estimasi HPP (Rp)</th>
+                                <th>Laba Kotor (Rp)</th>
+                                <th>Margin (%)</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menu-table-body">
+                            <!-- Injected by MenuView -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: RINCIAN MODAL & BIAYA (CAPEX & OPEX) -->
+        <section id="view-capital" class="tab-panel">
+            <div class="grid-cols-2">
+                <!-- Modal Investasi Awal (CAPEX) -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">🔨 Modal Peralatan & Booth (CAPEX)</div>
+                            <div class="card-subtitle">Total: <strong id="cap-total-capex" style="color:var(--brand-primary)">Rp 0</strong></div>
+                        </div>
+                        <button id="btn-add-capex" class="btn btn-secondary btn-sm">➕ Tambah Item</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Item Peralatan</th>
+                                    <th>Kategori</th>
+                                    <th>Qty</th>
+                                    <th>Harga</th>
+                                    <th>Total</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="capex-table-body">
+                                <!-- Injected by CapitalView -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Biaya Operasional Tetap (OPEX) -->
+                <div>
+                    <div class="card" style="margin-bottom: 1.25rem;">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">🏢 Biaya Tetap Operasional (Fixed Cost)</div>
+                                <div class="card-subtitle">
+                                    Bulanan: <strong id="cap-total-fixed-monthly" style="color:var(--info)">Rp 0</strong> | 
+                                    Mingguan: <strong id="cap-total-fixed-weekly" style="color:var(--text-secondary)">Rp 0</strong>
+                                </div>
+                            </div>
+                            <button id="btn-add-fixed" class="btn btn-secondary btn-sm">➕ Tambah Biaya</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pengeluaran Tetap</th>
+                                        <th>Biaya / Bulan</th>
+                                        <th>Beban / Minggu</th>
+                                        <th>Catatan</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fixed-table-body">
+                                    <!-- Injected by CapitalView -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Acuan Biaya Bahan Pokok Mentah -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">🌾 Acuan Harga Bahan Mentah (Market Research)</div>
+                                <div class="card-subtitle">Standar harga kulakan bahan baku di pasar/supplier</div>
+                            </div>
+                            <button id="btn-add-ing" class="btn btn-secondary btn-sm">➕ Tambah Bahan</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Bahan Baku</th>
+                                        <th>Kemasan Beli</th>
+                                        <th>Harga Beli</th>
+                                        <th>Hasil</th>
+                                        <th>Beban HPP</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ing-table-body">
+                                    <!-- Injected by CapitalView -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: SIMULATOR BISNIS & BEP -->
+        <section id="view-simulation" class="tab-panel">
+            <div class="grid-cols-2">
+                <!-- Slider Controls -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🎛️ Parameter Uji Coba & Simulasi</div>
+                        <div class="card-subtitle">Geser slider untuk melihat dampak volume & harga terhadap laba</div>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="form-label">Target Penjualan Harian</span>
+                            <span id="sim-val-portions" class="slider-val">40 porsi / hari</span>
+                        </div>
+                        <input type="range" id="sim-slider-portions" min="0" max="150" step="1" value="40">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="form-label">Rata-rata Harga Jual per Porsi</span>
+                            <span id="sim-val-price" class="slider-val">Rp 14.000</span>
+                        </div>
+                        <input type="range" id="sim-slider-price" min="0" max="30000" step="500" value="14000">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="form-label">Rata-rata HPP Bahan + Kemasan per Porsi</span>
+                            <span id="sim-val-hpp" class="slider-val">Rp 6.500</span>
+                        </div>
+                        <input type="range" id="sim-slider-hpp" min="0" max="20000" step="250" value="6500">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="form-label">Total Biaya Tetap per Bulan (Sewa, Gas, Gaji)</span>
+                            <span id="sim-val-fixed" class="slider-val">Rp 3.000.000 / bulan</span>
+                        </div>
+                        <input type="range" id="sim-slider-fixed" min="0" max="8000000" step="50000" value="3000000">
+                    </div>
+                </div>
+
+                <!-- Simulation Output -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📈 Hasil Proyeksi Finansial Real-time</div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.25rem;">
+                        <div class="pocket-card" style="border-left-color: var(--brand-primary)">
+                            <div class="pocket-name">Margin Kotor per Porsi</div>
+                            <div id="sim-res-margin" class="currency" style="font-size:1.3rem; font-weight:700; color:#fff;">Rp 7.500 (53.6%)</div>
+                        </div>
+
+                        <div class="pocket-card" style="border-left-color: #c084fc">
+                            <div class="pocket-name">Estimasi Balik Modal (Payback)</div>
+                            <div id="sim-res-payback" class="currency" style="font-size:1.3rem; font-weight:700; color:#c084fc;">1.4 Bulan</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.25rem;">
+                        <div class="card stat-card" style="background: rgba(11, 15, 23, 0.6); padding: 12px;">
+                            <div class="stat-label">Omset 1 Minggu (7 Hari)</div>
+                            <div id="sim-res-weekly-rev" class="stat-value" style="font-size:1.3rem;">Rp 3.920.000</div>
+                            <div class="stat-desc">Laba Bersih Mingguan: <strong id="sim-res-weekly-profit" class="currency">Rp 1.350.000</strong></div>
+                        </div>
+
+                        <div class="card stat-card" style="background: rgba(11, 15, 23, 0.6); padding: 12px;">
+                            <div class="stat-label">Omset 1 Bulan (30 Hari)</div>
+                            <div id="sim-res-monthly-rev" class="stat-value highlight-amber" style="font-size:1.3rem;">Rp 16.800.000</div>
+                            <div class="stat-desc">Laba Bersih Bulanan: <strong id="sim-res-monthly-profit" class="currency">Rp 6.000.000</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="background: rgba(11, 15, 23, 0.6); padding: 14px; border: 1px dashed rgba(255, 255, 255, 0.15); margin-bottom: 1.25rem;">
+                        <div style="font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                            <span>⚖️ Titik Impas (Break Even Point / BEP)</span>
+                        </div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+                            • BEP Harian: <strong id="sim-res-bep-daily" style="color:var(--brand-primary); font-family:var(--font-mono)">14 porsi / hari</strong><br>
+                            • BEP Bulanan: <strong id="sim-res-bep-monthly" style="color:var(--brand-primary); font-family:var(--font-mono)">400 porsi (Rp 5.600.000)</strong><br>
+                            <small style="color:var(--text-muted)">*Penjualan porsi di atas angka BEP harian murni menghasilkan keuntungan bersih!</small>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Income Statement Breakdown Table -->
+                    <div class="card" style="background: rgba(11, 15, 23, 0.7); border: 1px solid var(--border-color); padding: 14px;">
+                        <div style="font-weight: 700; margin-bottom: 10px; font-size: 0.95rem; color: #fff; display: flex; justify-content: space-between; align-items: center;">
+                            <span>🧾 Alur Perhitungan Transparan (Income Statement)</span>
+                            <span class="badge badge-hero">Otomatis Terhitung</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" style="font-size: 0.82rem;">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>1. Total Penjualan (Omset)</strong></td>
+                                        <td id="calc-step-portions" style="color:var(--text-secondary)">40 porsi/hr × 30 hr × Rp 14.000</td>
+                                        <td id="calc-step-rev" class="currency" style="text-align: right; color: #fff;">Rp 16.800.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2. Total Biaya Bahan (HPP)</strong></td>
+                                        <td id="calc-step-hpp-formula" style="color:var(--text-secondary)">1.200 porsi × Rp 6.500</td>
+                                        <td id="calc-step-hpp" class="currency" style="text-align: right; color: var(--danger);">- Rp 7.800.000</td>
+                                    </tr>
+                                    <tr style="background: rgba(255, 255, 255, 0.03);">
+                                        <td><strong>3. Laba Kotor (Gross Profit)</strong></td>
+                                        <td style="color:var(--text-muted)">Omset dikurangi HPP Bahan</td>
+                                        <td id="calc-step-gross" class="currency" style="text-align: right; color: var(--brand-primary);">= Rp 9.000.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>4. Biaya Tetap Operasional (OPEX)</strong></td>
+                                        <td style="color:var(--text-secondary)">Sewa, Listrik, Gas, Gaji, Retribusi</td>
+                                        <td id="calc-step-fixed" class="currency" style="text-align: right; color: var(--danger);">- Rp 3.000.000</td>
+                                    </tr>
+                                    <tr style="background: rgba(16, 185, 129, 0.1); border-top: 2px solid var(--success);">
+                                        <td><strong style="color:var(--success); font-size: 0.9rem;">5. LABA BERSIH BULANAN</strong></td>
+                                        <td style="color:var(--text-secondary); font-size: 0.78rem;">Take-Home Pay / Uang Murni Pemilik</td>
+                                        <td id="calc-step-net" class="currency" style="text-align: right; color: var(--success); font-size: 1.15rem; font-weight: 700;">= Rp 6.000.000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB: ORDERAN BOOTH (REAL-TIME POS LOGS) -->
+        <section id="view-orders" class="tab-panel">
+            <div class="card" style="margin-bottom: 1.25rem;">
+                <div class="card-header" style="flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <div class="card-title">🧾 Orderan Masuk dari Penjaga Booth</div>
+                        <div class="card-subtitle">Pantau transaksi per orderan dari halaman kasir booth dan sinkronkan ke Rekap Harian</div>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                        <input type="date" id="orders-filter-date" style="padding:7px 10px;">
+                        <button id="btn-refresh-orders" class="btn" style="border:1px solid var(--border-color); color:var(--text-primary);">🔄 Refresh</button>
+                        <button id="btn-sync-orders-daily" class="btn btn-primary">📥 Sinkronkan ke Log Harian</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-cols-4" style="margin-bottom: 1.25rem;">
+                <div class="card stat-card">
+                    <div class="stat-label">Total Transaksi</div>
+                    <div id="orders-sum-count" class="stat-value">0 transaksi</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Total Porsi Terjual</div>
+                    <div id="orders-sum-portions" class="stat-value">0 porsi</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Tunai / QRIS</div>
+                    <div id="orders-sum-split" class="stat-value" style="font-size:1rem;">Rp 0 / Rp 0</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Total Omset Orderan</div>
+                    <div id="orders-sum-total" class="stat-value highlight-amber">Rp 0</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No / Jam</th>
+                                <th>Penjaga Booth</th>
+                                <th>Item Dipesan</th>
+                                <th>Pembeli & Catatan</th>
+                                <th>Metode</th>
+                                <th>Total</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody">
+                            <!-- Injected by OrdersView -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Form Edit/Tambah Menu -->
+    <div id="menu-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="menu-modal-title" style="font-weight: 700;">Tambah Menu Pancong</h3>
+                <button id="btn-close-menu-modal" class="modal-close">&times;</button>
+            </div>
+            <form id="menu-form">
+                <input type="hidden" id="menu-input-id">
+
+                <div class="form-group">
+                    <label class="form-label">Nama Menu / Varian</label>
+                    <input type="text" id="menu-input-name" placeholder="Contoh: Pancong Lumer Choco Crunchy" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Kategori</label>
+                    <select id="menu-input-category" required>
+                        <option value="Hero Modern">Hero Modern (Menu Andalan)</option>
+                        <option value="Heritage Classic">Heritage Classic (Tradisional)</option>
+                        <option value="Signature Supreme">Signature Supreme (Premium)</option>
+                        <option value="Beverage & Add-on">Beverage & Add-on (Minuman / Topping)</option>
+                    </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label class="form-label">Harga Jual (Rp)</label>
+                        <input type="number" id="menu-input-price" min="0" placeholder="14000" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estimasi HPP (Rp)</label>
+                        <input type="number" id="menu-input-hpp" min="0" placeholder="6500" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Deskripsi Singkat / Topping</label>
+                    <input type="text" id="menu-input-desc" placeholder="Contoh: Saus cokelat crunchy dengan tekstur lumer">
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.5rem;">
+                    <button type="button" id="btn-cancel-menu-modal" class="btn btn-secondary">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Menu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Form Edit/Tambah Modal Peralatan (CAPEX) -->
+    <div id="capex-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="capex-modal-title" style="font-weight: 700;">Edit Modal Peralatan</h3>
+                <button id="btn-close-capex-modal" class="modal-close">&times;</button>
+            </div>
+            <form id="capex-form">
+                <input type="hidden" id="capex-input-id">
+
+                <div class="form-group">
+                    <label class="form-label">Nama Item Peralatan / Booth</label>
+                    <input type="text" id="capex-input-name" placeholder="Contoh: Cetakan Pancong Tebal" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label class="form-label">Kategori</label>
+                        <input type="text" id="capex-input-category" placeholder="Peralatan Masak / Tempat & Booth / dll." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jumlah (Qty)</label>
+                        <input type="number" id="capex-input-qty" min="1" value="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estimasi Biaya / Harga Satuan (Rp)</label>
+                    <input type="number" id="capex-input-cost" min="0" placeholder="350000" required>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.5rem;">
+                    <button type="button" id="btn-cancel-capex-modal" class="btn btn-secondary">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Item Modal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Form Edit/Tambah Biaya Tetap (OPEX) -->
+    <div id="fixed-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="fixed-modal-title" style="font-weight: 700;">Edit Biaya Tetap</h3>
+                <button id="btn-close-fixed-modal" class="modal-close">&times;</button>
+            </div>
+            <form id="fixed-form">
+                <input type="hidden" id="fixed-input-id">
+
+                <div class="form-group">
+                    <label class="form-label">Nama Pengeluaran Tetap</label>
+                    <input type="text" id="fixed-input-name" placeholder="Contoh: Sewa Tempat Bulanan" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Biaya per Bulan (Rp)</label>
+                    <input type="number" id="fixed-input-monthly" min="0" placeholder="1000000" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Catatan / Keterangan</label>
+                    <input type="text" id="fixed-input-notes" placeholder="Contoh: Teras minimarket / iuran kebersihan">
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.5rem;">
+                    <button type="button" id="btn-cancel-fixed-modal" class="btn btn-secondary">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Biaya Tetap</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Form Edit/Tambah Bahan Mentah (Ingredients) -->
+    <div id="ing-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="ing-modal-title" style="font-weight: 700;">Edit Bahan Mentah</h3>
+                <button id="btn-close-ing-modal" class="modal-close">&times;</button>
+            </div>
+            <form id="ing-form">
+                <input type="hidden" id="ing-input-id">
+
+                <div class="form-group">
+                    <label class="form-label">Nama Bahan Baku</label>
+                    <input type="text" id="ing-input-name" placeholder="Contoh: Tepung Terigu Segitiga Biru" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label class="form-label">Kemasan Kulakan</label>
+                        <input type="text" id="ing-input-packsize" placeholder="Contoh: 1 kg / 1 ember" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estimasi Porsi Dihasilkan</label>
+                        <input type="number" id="ing-input-yield" min="1" placeholder="Contoh: 10" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Harga Beli Kemasan (Rp)</label>
+                    <input type="number" id="ing-input-cost" min="0" placeholder="12500" required>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 1.5rem;">
+                    <button type="button" id="btn-cancel-ing-modal" class="btn btn-secondary">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Bahan Baku</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        Kue Pancong Estu Eco admin &bull; Sistem Manajemen Keuangan & Operasional F&B &bull; Rolling Working Capital Framework
+    </footer>
+
+    <!-- Native ES6 Module Bootloader -->
+    <script type="module">
+        import { AdminModel } from './features/admin/AdminModel.js';
+        import { AdminPresenter } from './features/admin/AdminPresenter.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const model = new AdminModel();
+            const presenter = new AdminPresenter(model);
+            await presenter.init();
+        });
+    </script>
+</body>
+</html>
+

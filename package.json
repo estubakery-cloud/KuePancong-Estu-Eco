@@ -1,0 +1,26 @@
+{
+  "name": "kue-pancong-estu-eco-admin",
+  "version": "1.0.0",
+  "description": "Sistem Admin Manajemen Modal, Penjualan, & Simulasi Kue Pancong Estu Eco",
+  "main": "server.js",
+  "bin": {
+    "pancong-admin": "./cli.js"
+  },
+  "scripts": {
+    "start": "node cli.js start",
+    "stop": "node cli.js stop",
+    "report": "node cli.js report",
+    "status": "node cli.js status"
+  },
+  "keywords": [
+    "kue-pancong",
+    "admin-fnb",
+    "weekly-rolling-capital",
+    "bep-calculator"
+  ],
+  "author": "Estu Eco",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

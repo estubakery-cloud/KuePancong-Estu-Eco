@@ -1,0 +1,81 @@
+{
+  "currentWeek": {
+    "weekNumber": 1,
+    "startDate": "2026-11-16",
+    "endDate": "2026-11-22",
+    "initialWorkingCapital": 1800000,
+    "status": "active",
+    "dailyLogs": [
+      {
+        "id": "log-1",
+        "date": "2026-11-16",
+        "dayName": "Senin",
+        "totalPortions": 38,
+        "cashRevenue": 312000,
+        "qrisRevenue": 218000,
+        "totalRevenue": 530000,
+        "dailyExpense": 110000,
+        "notes": "Belanja telur segar & es batu. Ramai jam 19.30.",
+        "itemsSold": [
+          { "menuId": "menu-1", "name": "Pancong Lumer Choco Crunchy", "qty": 14, "price": 14000 },
+          { "menuId": "menu-2", "name": "Pancong Lumer Keju Susu", "qty": 11, "price": 13000 },
+          { "menuId": "menu-3", "name": "Pancong Tiramisu Regal", "qty": 6, "price": 15000 },
+          { "menuId": "menu-5", "name": "Pancong Gurih Kelapa Tradisional", "qty": 4, "price": 10000 },
+          { "menuId": "menu-9", "name": "Es Teh Melati Manis Jumbo", "qty": 6, "price": 5000 }
+        ]
+      },
+      {
+        "id": "log-2",
+        "date": "2026-11-17",
+        "dayName": "Selasa",
+        "totalPortions": 42,
+        "cashRevenue": 340000,
+        "qrisRevenue": 255000,
+        "totalRevenue": 595000,
+        "dailyExpense": 45000,
+        "notes": "Beli cup ekstra & sedotan.",
+        "itemsSold": [
+          { "menuId": "menu-1", "name": "Pancong Lumer Choco Crunchy", "qty": 16, "price": 14000 },
+          { "menuId": "menu-2", "name": "Pancong Lumer Keju Susu", "qty": 12, "price": 13000 },
+          { "menuId": "menu-4", "name": "Pancong Matcha Greentea", "qty": 8, "price": 15000 },
+          { "menuId": "menu-7", "name": "Pancong Red Velvet Cream Cheese", "qty": 4, "price": 18000 },
+          { "menuId": "menu-9", "name": "Es Teh Melati Manis Jumbo", "qty": 8, "price": 5000 }
+        ]
+      },
+      {
+        "id": "log-3",
+        "date": "2026-11-18",
+        "dayName": "Rabu",
+        "totalPortions": 45,
+        "cashRevenue": 380000,
+        "qrisRevenue": 265000,
+        "totalRevenue": 645000,
+        "dailyExpense": 80000,
+        "notes": "Restock margarin & kental manis.",
+        "itemsSold": [
+          { "menuId": "menu-1", "name": "Pancong Lumer Choco Crunchy", "qty": 18, "price": 14000 },
+          { "menuId": "menu-2", "name": "Pancong Lumer Keju Susu", "qty": 14, "price": 13000 },
+          { "menuId": "menu-3", "name": "Pancong Tiramisu Regal", "qty": 7, "price": 15000 },
+          { "menuId": "menu-8", "name": "Pancong Half-Half (2 Rasa Bebas)", "qty": 4, "price": 17000 },
+          { "menuId": "menu-9", "name": "Es Teh Melati Manis Jumbo", "qty": 9, "price": 5000 }
+        ]
+      }
+    ]
+  },
+  "historyWeeks": [
+    {
+      "weekNumber": 0,
+      "label": "Uji Coba Pre-Launch (Soft Launch 4 Hari)",
+      "startDate": "2026-11-10",
+      "endDate": "2026-11-14",
+      "totalPortions": 115,
+      "totalRevenue": 1580000,
+      "totalExpenses": 840000,
+      "rolledCapitalToNextWeek": 800000,
+      "fixedCostSaved": 160000,
+      "netProfitDistributed": 580000,
+      "notes": "Tes resep & kecepatan masak. Feedback positif pada kelembutan adonan."
+    }
+  ]
+}
+

@@ -1,0 +1,263 @@
+{
+  "brandName": "Kue Pancong Estu Eco",
+  "tagline": "Lumer di Lidah, Pas di Kantong",
+  "settings": {
+    "targetPortionsPerDay": 40,
+    "daysActivePerWeek": 7,
+    "weeklyWorkingCapitalAllocation": 0.5,
+    "weeklyFixedCostAllocation": 0.1,
+    "weeklyProfitAllocation": 0.4
+  },
+  "menu": [
+    {
+      "id": "menu-1",
+      "name": "Pancong Lumer Choco Crunchy",
+      "category": "Hero Modern",
+      "price": 14000,
+      "hpp": 6800,
+      "description": "Pancong lumer dengan saus cokelat crispy crunchy melimpah"
+    },
+    {
+      "id": "menu-2",
+      "name": "Pancong Lumer Keju Susu",
+      "category": "Hero Modern",
+      "price": 13000,
+      "hpp": 6200,
+      "description": "Pancong lumer keju cheddar parut tebal dengan kental manis"
+    },
+    {
+      "id": "menu-3",
+      "name": "Pancong Tiramisu Regal",
+      "category": "Hero Modern",
+      "price": 15000,
+      "hpp": 7200,
+      "description": "Glaze tiramisu wangi dengan taburan biskuit marie regal renyah"
+    },
+    {
+      "id": "menu-4",
+      "name": "Pancong Matcha Greentea",
+      "category": "Hero Modern",
+      "price": 15000,
+      "hpp": 7100,
+      "description": "Saus matcha jepang lumer dengan choco chips"
+    },
+    {
+      "id": "menu-5",
+      "name": "Pancong Gurih Kelapa Tradisional",
+      "category": "Heritage Classic",
+      "price": 10000,
+      "hpp": 4500,
+      "description": "Resep autentik kelapa parut gurih dengan taburan gula pasir terpisah"
+    },
+    {
+      "id": "menu-6",
+      "name": "Pancong Manis Gula Tabur",
+      "category": "Heritage Classic",
+      "price": 10000,
+      "hpp": 4200,
+      "description": "Pancong original lembut beraroma santan dengan gula tabur"
+    },
+    {
+      "id": "menu-7",
+      "name": "Pancong Red Velvet Cream Cheese",
+      "category": "Signature Supreme",
+      "price": 18000,
+      "hpp": 8500,
+      "description": "Adonan red velvet wangi dengan topping cream cheese glaze"
+    },
+    {
+      "id": "menu-8",
+      "name": "Pancong Half-Half (2 Rasa Bebas)",
+      "category": "Signature Supreme",
+      "price": 17000,
+      "hpp": 7500,
+      "description": "Kombinasi 2 pilihan topping lumer favorit"
+    },
+    {
+      "id": "menu-9",
+      "name": "Es Teh Melati Manis Jumbo",
+      "category": "Beverage & Add-on",
+      "price": 5000,
+      "hpp": 1500,
+      "description": "Es teh wangi melati porsi cup 22oz"
+    }
+  ],
+  "capex": [
+    {
+      "id": "cap-1",
+      "name": "Booth / Gerobak Mini Kontainer",
+      "qty": 1,
+      "cost": 1000000,
+      "category": "Tempat & Booth"
+    },
+    {
+      "id": "cap-2",
+      "name": "Kompor Gas Khusus Pancong (2 Tungku)",
+      "qty": 1,
+      "cost": 150000,
+      "category": "Peralatan Masak"
+    },
+    {
+      "id": "cap-3",
+      "name": "Cetakan Pancong Tebal Cor Aluminium",
+      "qty": 2,
+      "cost": 200000,
+      "category": "Peralatan Masak"
+    },
+    {
+      "id": "cap-4",
+      "name": "Regulator & Selang Gas SNI",
+      "qty": 1,
+      "cost": 100000,
+      "category": "Peralatan Masak"
+    },
+    {
+      "id": "cap-5",
+      "name": "Tabung Gas 3kg + Isi Perdana",
+      "qty": 2,
+      "cost": 400000,
+      "category": "Peralatan Masak"
+    },
+    {
+      "id": "cap-6",
+      "name": "Hand Mixer / Pengaduk Batch Adonan",
+      "qty": 1,
+      "cost": 280000,
+      "category": "Peralatan Masak"
+    },
+    {
+      "id": "cap-7",
+      "name": "Wadah Adonan, Spatula & Botol Saus",
+      "qty": 1,
+      "cost": 220000,
+      "category": "Perlengkapan"
+    },
+    {
+      "id": "cap-8",
+      "name": "Cooler Box / Chiller Portable Adonan",
+      "qty": 1,
+      "cost": 150000,
+      "category": "Perlengkapan"
+    },
+    {
+      "id": "cap-9",
+      "name": "Lampu LED & Instalasi Listrik Kabel Roll",
+      "qty": 1,
+      "cost": 180000,
+      "category": "Perlengkapan"
+    },
+    {
+      "id": "cap-10",
+      "name": "Neon Sign / Acrylic Lightbox Logo",
+      "qty": 1,
+      "cost": 500000,
+      "category": "Branding & Promosi"
+    },
+    {
+      "id": "cap-11",
+      "name": "X-Banner & Standing Menu Laminated",
+      "qty": 1,
+      "cost": 170000,
+      "category": "Branding & Promosi"
+    },
+    {
+      "id": "cap-12",
+      "name": "Kemasan Awal (500 Box + Garpu Mini + Kresek)",
+      "qty": 1,
+      "cost": 650000,
+      "category": "Packaging Awal"
+    }
+  ],
+  "fixedCosts": [
+    {
+      "id": "fix-1",
+      "name": "Sewa Tempat (Teras Minimarket/Ruko)",
+      "monthlyCost": 650000,
+      "notes": "Dibayar bulanan/termin"
+    },
+    {
+      "id": "fix-2",
+      "name": "Gas LPG 3kg & Pemakaian Listrik",
+      "monthlyCost": 350000,
+      "notes": "± 8-10 tabung per bulan"
+    },
+    {
+      "id": "fix-4",
+      "name": "Gaji / Insentif Crew Penjaga",
+      "monthlyCost": 2000000,
+      "notes": "Bisa Rp 0 jika dijaga sendiri"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ing-1",
+      "name": "Tepung Terigu Segitiga/Cakra",
+      "packSize": "1 kg",
+      "cost": 12500,
+      "portionsYield": 10
+    },
+    {
+      "id": "ing-2",
+      "name": "Telur Ayam Ras Segar",
+      "packSize": "1 kg (16 butir)",
+      "cost": 28000,
+      "portionsYield": 16
+    },
+    {
+      "id": "ing-3",
+      "name": "Santan Kelapa Kental Instan",
+      "packSize": "1 liter",
+      "cost": 32000,
+      "portionsYield": 20
+    },
+    {
+      "id": "ing-4",
+      "name": "Susu UHT Full Cream",
+      "packSize": "1 liter",
+      "cost": 18000,
+      "portionsYield": 15
+    },
+    {
+      "id": "ing-5",
+      "name": "Margarin Blueband / Filma",
+      "packSize": "1 kg",
+      "cost": 35000,
+      "portionsYield": 25
+    },
+    {
+      "id": "ing-6",
+      "name": "Glaze Choco Crunchy (Goldenfil)",
+      "packSize": "1 kg ember",
+      "cost": 42000,
+      "portionsYield": 30
+    },
+    {
+      "id": "ing-7",
+      "name": "Glaze Tiramisu / Matcha (Colatta)",
+      "packSize": "1 kg ember",
+      "cost": 45000,
+      "portionsYield": 30
+    },
+    {
+      "id": "ing-8",
+      "name": "Keju Cheddar Parut (Wincheez/Prochiz)",
+      "packSize": "2 kg balok",
+      "cost": 95000,
+      "portionsYield": 60
+    },
+    {
+      "id": "ing-9",
+      "name": "Paper Box Food Grade Mini",
+      "packSize": "100 pcs",
+      "cost": 65000,
+      "portionsYield": 100
+    },
+    {
+      "id": "ing-10",
+      "name": "Sendok/Garpu Kayu Mini",
+      "packSize": "100 pcs",
+      "cost": 15000,
+      "portionsYield": 100
+    }
+  ]
+}
